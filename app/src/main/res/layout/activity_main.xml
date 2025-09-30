@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scrollMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvTitleEmi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text = "EMI Calculator"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+        <!--LoanAmount-->
+        <EditText
+            android:id="@+id/etLoanAmount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Loan Amount"
+            android:inputType="numberDecimal"
+            app:layout_constraintTop_toBottomOf="@+id/tvTitleEmi"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+        <!--Interest-->
+        <EditText
+            android:id="@+id/etLoanInterest"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal"
+            android:hint="Loan Interest"
+            app:layout_constraintTop_toBottomOf="@+id/etLoanAmount"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!--Tenure-->
+        <EditText
+            android:id="@+id/etTenureYears"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:hint="Tenure"
+            app:layout_constraintTop_toBottomOf="@+id/etLoanInterest"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!--Calculate EMI Result-->
+        <Button
+            android:id="@+id/btnCalculateEmi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Calculate EMI"
+            app:layout_constraintTop_toBottomOf="@+id/etTenureYears"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!--EMI Result-->
+        <TextView
+            android:id="@+id/tvEmiResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="EMI:"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/btnCalculateEmi"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+        
+        <!--View-->
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="#DDDDDD"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvEmiResult"
+            app:layout_constraintStart_toStartOf="parent" />
+        
+        <!--Income Header-->
+        <TextView
+            android:id="@+id/tvIncomeHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Income and Expenses"
+            android:textSize="18sp"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp" />
+
+        <!-- Monthly income -->
+        <EditText
+            android:id="@+id/etMonthlyIncome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="Monthly income"
+            android:inputType="numberDecimal"
+            app:layout_constraintTop_toBottomOf="@id/tvIncomeHeader"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!-- Expense row: use a horizontal LinearLayout inside ConstraintLayout for simplicity -->
+        <LinearLayout
+            android:id="@+id/llExpenseRow"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/etMonthlyIncome"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp">
+
+            <EditText
+                android:id="@+id/etExpenseDesc"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:hint="Expense description" />
+
+            <EditText
+                android:id="@+id/etExpenseAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="numberDecimal"
+                android:hint="Amount" />
+        </LinearLayout>
+
+        <!-- Add expense button -->
+        <Button
+            android:id="@+id/btnAddExpense"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Add Expense"
+            app:layout_constraintTop_toBottomOf="@id/llExpenseRow"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!-- Expenses header -->
+        <TextView
+            android:id="@+id/tvExpensesHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Expenses:"
+            app:layout_constraintTop_toBottomOf="@id/btnAddExpense"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <!-- Container for dynamic expense items (still a vertical LinearLayout) -->
+        <LinearLayout
+            android:id="@+id/llExpensesContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/tvExpensesHeader"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:paddingTop="4dp" />
+
+        <!-- Compute balance -->
+        <Button
+            android:id="@+id/btnComputeBalance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Compute Monthly Balance"
+            app:layout_constraintTop_toBottomOf="@id/llExpensesContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp" />
+
+
+        <!-- Balance result -->
+        <TextView
+            android:id="@+id/tvBalanceResult"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Balance: -"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/btnComputeBalance"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>
